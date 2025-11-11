@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time GMT+5:30 Clock with Date & Day</title>
+    <style>
+        /* CSS for Dark Theme and Styling */
+        body {
+            background-color: #000000; /* Black screen/background */
+            color: #ffdab9; /* Light Peach/Antique White color */
+            display: flex;
+            flex-direction: column; /* Stack time and date vertically */
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full viewport height */
+            margin: 0;
+            font-family: 'Consolas', 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        #time {
+            font-size: 8vw; /* Large, responsive font size for time */
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(255, 218, 185, 0.5); /* Soft glow effect */
+            margin-bottom: 20px; /* Space between time and date */
+        }
+
+        #date-day {
+            font-size: 3vw; /* Smaller font size for date and day */
+            letter-spacing: 2px;
+            opacity: 0.8; /* Slightly less bright than the time */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="time"></div>
+    <div id="date-day"></div>
+
+    <script>
+        // JavaScript for Real-Time Clock, Date, and Time Zone Handling
+        function updateTime() {
+            const now = new Date();
+
+            // --- Time Formatting (24hr, with seconds) ---
+            const timeOptions = {
+                hour: '2-digit',      // e.g., 13
+                minute: '2-digit',    // e.g., 05
+                second: '2-digit',    // e.g., 30
+                hour12: false,        // Explicitly set to 24-hour format
+                timeZone: 'Asia/Kolkata' // GMT+5:30
+            };
+
+            // --- Date and Day Formatting ---
+            const dateOptions = {
+                weekday: 'long',      // Full day name (e.g., Tuesday)
+                year: 'numeric',      // e.g., 2025
+                month: 'long',        // Full month name (e.g., November)
+                day: 'numeric',       // e.g., 11
+                timeZone: 'Asia/Kolkata' // GMT+5:30
+            };
+
+            // Format the strings
+            const timeString = now.toLocaleTimeString('en-US', timeOptions);
+            const dateString = now.toLocaleDateString('en-US', dateOptions);
+
+            // Update the content of the elements
+            document.getElementById('time').textContent = timeString;
+            document.getElementById('date-day').textContent = dateString;
+        }
+
+        // Call the function immediately and then every second
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+
+</body>
+</html>
